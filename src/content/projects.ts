@@ -315,6 +315,26 @@ export const projects: Project[] = [
   },
 
   {
+    slug: 'aura-clicker',
+    title: 'Aura Clicker',
+    subtitle: 'Jogo de ritmo + clicker em pixel art',
+    kind: 'app',
+    year: '2026',
+    summary:
+      'Jogo em pixel art para web e Android: as notas descem por 4 pistas no ritmo da música, com combo, multiplicador e um modo clicker para farmar aura. Tem 4 fases, 4 músicas chiptune geradas por código (sem arquivos de áudio) e personagem customizável com progresso salvo. Feito com apoio de IA e apresentado na EEEP de Quixadá (curso de ADS), onde ensinei a turma a criar o projeto.',
+    role: ['Desenvolvimento', 'Instrutor da turma de ADS'],
+    stack: ['TypeScript', 'React Native', 'Expo', 'react-native-web', 'Vercel'],
+    accent: '#ffcf3a',
+    featured: false,
+    page: false,
+    cover: { src: 'icone', alt: 'Ícone do Aura Clicker, jogo de ritmo em pixel art', frame: 'none' },
+    links: [
+      { kind: 'site', url: 'https://auraclicker.vercel.app/' },
+      { kind: 'repo', url: 'https://github.com/kaikehttps/auraclicker', label: 'Repositório' },
+    ],
+  },
+
+  {
     slug: 'cartaz-pro',
     title: 'Cartaz.Pro',
     subtitle: 'Cartazes promocionais',
