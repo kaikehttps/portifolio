@@ -1,5 +1,6 @@
 import type { MediaRef, Project } from '@/content'
 import { pictureRatio, projectPicture } from '@/lib/media'
+import { t } from '@/lib/i18n'
 
 /*
   Numeração de catálogo das imagens da página.
@@ -13,7 +14,7 @@ export function figNo(index: number): string {
 }
 
 export function figLabel(index: number, media: MediaRef): string {
-  const caption = media.caption ?? (index === 0 ? 'Capa' : undefined)
+  const caption = media.caption ?? (index === 0 ? t('Capa', 'Cover') : undefined)
   return caption ? `${figNo(index)} — ${caption}` : figNo(index)
 }
 

@@ -5,6 +5,7 @@ import { Tag } from '@/components/Cta'
 import { Star } from '@/components/Icons'
 import { ease } from '@/lib/motion'
 import s from './SpecSheet.module.css'
+import { t } from '@/lib/i18n'
 
 interface Row {
   key: string
@@ -22,13 +23,13 @@ export function SpecSheet({ project, className, ready = true }: { project: Proje
   const show = ready && inView
 
   const rows: Row[] = [
-    { key: 'ano', label: 'Ano', value: project.year },
-    { key: 'tipo', label: 'Tipo', value: KIND_LABEL[project.kind] },
+    { key: 'ano', label: t('Ano', 'Year'), value: project.year },
+    { key: 'tipo', label: t('Tipo', 'Type'), value: KIND_LABEL[project.kind] },
   ]
   if (project.role.length > 0) {
     rows.push({
       key: 'role',
-      label: 'Participação',
+      label: t('Participação', 'Role'),
       kind: 'list',
       value: (
         <ul className={s.list}>
@@ -44,7 +45,7 @@ export function SpecSheet({ project, className, ready = true }: { project: Proje
   if (project.stack.length > 0) {
     rows.push({
       key: 'stack',
-      label: 'Tecnologias',
+      label: t('Tecnologias', 'Technologies'),
       kind: 'tags',
       value: project.stack.map((t) => <Tag key={t}>{t}</Tag>),
     })
@@ -61,7 +62,7 @@ export function SpecSheet({ project, className, ready = true }: { project: Proje
       >
         <Star size={10} className={s.star} />
         <h2 id={id} className="t-label">
-          Ficha técnica
+          {t('Ficha técnica', 'Spec sheet')}
         </h2>
         <span className={s.headRule} aria-hidden="true" />
       </m.div>

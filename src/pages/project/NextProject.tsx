@@ -7,6 +7,7 @@ import { ExampleBadge } from '@/components/ExampleBadge'
 import { Num } from './Bits'
 import { FitTitle } from './FitTitle'
 import s from './NextProject.module.css'
+import { t } from '@/lib/i18n'
 
 /**
  * Cartela final: o próximo projeto em letras enormes. No mouse, o título
@@ -20,7 +21,7 @@ export function NextProject({ project }: { project: Project }) {
   return (
     <section className={s.next} aria-labelledby={id}>
       <h2 id={id} className="visually-hidden">
-        Próximo projeto
+        {t('Próximo projeto', 'Next project')}
       </h2>
 
       {next && (
@@ -28,14 +29,14 @@ export function NextProject({ project }: { project: Project }) {
           to={projectPath(next)}
           className={s.link}
           style={{ '--accent': next.accent ?? 'var(--signal)' } as CSSProperties}
-          aria-label={`Próximo projeto: ${next.title}${next.example ? ' (exemplo)' : ''}`}
+          aria-label={`${t('Próximo projeto', 'Next project')}: ${next.title}${next.example ? ' (exemplo)' : ''}`}
           data-cursor="view"
-          data-cursor-label="Abrir"
+          data-cursor-label={t('Abrir', 'Open')}
         >
           <div className={`wrap ${s.hud}`} aria-hidden="true">
             <span className={`t-label ${s.kicker}`}>
               <span className={s.square} />
-              Próximo projeto
+              {t('Próximo projeto', 'Next project')}
             </span>
             <span className={s.rule} />
             <span className={`t-label t-dim ${s.meta}`}>
@@ -73,7 +74,7 @@ export function NextProject({ project }: { project: Project }) {
 
       <div className={`wrap ${s.after}`}>
         <Link to="/#projetos" className={s.all}>
-          <span className="t-label">Todos os projetos</span>
+          <span className="t-label">{t('Todos os projetos', 'All projects')}</span>
           <Arrow direction="right" size={14} className={s.allArrow} />
         </Link>
       </div>

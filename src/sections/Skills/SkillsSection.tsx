@@ -4,6 +4,7 @@ import { SectionHead } from '@/components/SectionHead'
 import { ExampleBadge } from '@/components/ExampleBadge'
 import { TECH_ICONS } from '@/lib/tech-icons'
 import s from './Skills.module.css'
+import { t } from '@/lib/i18n'
 
 /*
   SKILLS E FERRAMENTAS — uma faixa única e discreta: logo + nome de cada
@@ -63,7 +64,7 @@ export function SkillsSection() {
       <div className={s.strip}>
         <div className={s.rail}>
           {/* lista lida uma vez; a cópia que fecha o loop fica escondida dos leitores de tela */}
-          <ul className={s.row} aria-label="Tecnologias que eu uso">
+          <ul className={s.row} aria-label={t('Tecnologias que eu uso', 'Technologies I use')}>
             {unique.map(({ item, soft }) => (
               <Tool key={item.name} item={item} soft={soft} />
             ))}

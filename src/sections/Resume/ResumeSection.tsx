@@ -4,6 +4,7 @@ import { Arrow, FileIcon } from '@/components/Icons'
 import { ExampleBadge } from '@/components/ExampleBadge'
 import { FadeUp } from '@/components/Reveal'
 import s from './Resume.module.css'
+import { t } from '@/lib/i18n'
 
 /*
   CURRÍCULO — a pílula "Baixar currículo" (o mesmo desenho do "Contatar" da barra),
@@ -38,12 +39,12 @@ export function ResumeSection() {
                 <>
                   <a href={resumeUrl} download={fileName} className={s.pill}>
                     <FileIcon size={20} className={s.file} />
-                    <span className={s.text}>Baixar currículo</span>
+                    <span className={s.text}>{t('Baixar currículo', 'Download résumé')}</span>
                     {icon}
                   </a>
                   <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className={s.view}>
-                    Ver no navegador
-                    <span className="visually-hidden"> (abre em nova aba)</span>
+                    {t('Ver no navegador', 'View in browser')}
+                    <span className="visually-hidden">{t(' (abre em nova aba)', ' (opens in a new tab)')}</span>
                   </a>
                 </>
               ) : (
@@ -55,7 +56,7 @@ export function ResumeSection() {
                   />
                   <span className={s.pill} data-pending="">
                     <FileIcon size={20} className={s.file} />
-                    <span className={s.text}>Baixar currículo</span>
+                    <span className={s.text}>{t('Baixar currículo', 'Download résumé')}</span>
                     {icon}
                   </span>
                 </>
@@ -64,7 +65,7 @@ export function ResumeSection() {
 
             <p className={s.caption}>
               <span className={s.mark} aria-hidden="true" />
-              PDF · Currículo profissional
+              {t('PDF · Currículo profissional', 'PDF · Professional résumé (in Portuguese)')}
             </p>
           </div>
         </FadeUp>

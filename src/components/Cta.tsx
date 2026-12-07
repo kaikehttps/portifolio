@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import type { ProjectLinkKind } from '@/content'
 import { Arrow, LinkIcon } from './Icons'
 import styles from './Cta.module.css'
+import { t } from '@/lib/i18n'
 
 /**
  * Botão-link com canto chanfrado (corte industrial).
@@ -33,7 +34,7 @@ export function Cta({
       {kind && kind !== 'site' && <LinkIcon kind={kind} size={15} />}
       <span className={styles.label}>{children}</span>
       <Arrow size={14} className={styles.arrow} />
-      {external && <span className="visually-hidden"> (abre em nova aba)</span>}
+      {external && <span className="visually-hidden">{t(' (abre em nova aba)', ' (opens in a new tab)')}</span>}
     </a>
   )
 }

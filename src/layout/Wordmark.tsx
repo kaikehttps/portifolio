@@ -6,6 +6,7 @@ import { useScrollTo } from '@/lib/smooth-scroll'
 import { focusSection } from './focus'
 import { hasSections, replaceHash } from './sectionNav'
 import styles from './Wordmark.module.css'
+import { t } from '@/lib/i18n'
 
 /**
  * Assinatura "✦ KAIKE Alves": display comprimido em colisão com a serifa itálica.
@@ -25,7 +26,7 @@ export function Wordmark({ onTop }: { onTop?: () => void }) {
   }
 
   return (
-    <Link to="/" className={styles.mark} onClick={onClick} aria-label={`${profile.name} — início`}>
+    <Link to="/" className={styles.mark} onClick={onClick} aria-label={`${profile.name} — ${t('início', 'home')}`}>
       <Star size={11} className={styles.star} />
       <span className={styles.first} aria-hidden="true">
         {profile.firstName}

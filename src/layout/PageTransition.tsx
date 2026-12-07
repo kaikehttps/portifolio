@@ -8,6 +8,7 @@ import type { RestoreState } from '@/lib/smooth-scroll'
 import { focusQuietly } from './focus'
 import { usePrefetchProjectPage } from './prefetch'
 import styles from './PageTransition.module.css'
+import { t } from '@/lib/i18n'
 
 /*
   Troca de rota = corte de cena: o obturador fecha (cima/baixo), a página troca
@@ -77,11 +78,11 @@ function Freeze({ children }: { children: ReactNode }) {
 
 /** Nome do destino para o letreiro da emenda. */
 function destination(pathname: string): { index: string; name: string } {
-  if (pathname === '/') return { index: 'Rolo 00', name: 'Índice' }
+  if (pathname === '/') return { index: t('Rolo 00', 'Reel 00'), name: t('Índice', 'Index') }
   const match = pathname.match(/^\/projetos\/([^/]+)\/?$/)
   const project = match ? getProject(match[1]) : undefined
   if (project) return { index: `Nº ${projectNumber(project)}`, name: project.title }
-  return { index: 'Erro 404', name: 'Sem sinal' }
+  return { index: t('Erro 404', 'Error 404'), name: t('Sem sinal', 'No signal') }
 }
 
 export function PageTransition({ children }: { children: ReactNode }) {
@@ -228,7 +229,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
 
       {/* Leitores de tela: anuncia a página nova (o texto inicial não é lido) */}
       <p className="visually-hidden" aria-live="polite">
-        {`Página: ${dest.name}`}
+        {`${t('Página', 'Page')}: ${dest.name}`}
       </p>
     </>
   )
@@ -274,7 +275,7 @@ function Shutter({
         <span className={styles.slate}>
           <span className={styles.reel}>
             <span className={styles.dot} />
-            Rolo →
+            {t('Rolo', 'Reel')} →
           </span>
           <span className={styles.rule} />
           <span className={styles.index}>{index}</span>

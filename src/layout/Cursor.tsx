@@ -4,6 +4,7 @@ import { m, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import { Arrow } from '@/components/Icons'
 import { useFinePointer } from '@/lib/hooks'
 import styles from './Cursor.module.css'
+import { t } from '@/lib/i18n'
 
 /*
   Cursor "visor de câmera" (contrato em docs/DIRECAO-DE-ARTE.md §7).
@@ -37,7 +38,7 @@ function resolve(target: EventTarget | null): Resolved {
   if (!el) return { mode: 'default', el: null }
   const kind = el.getAttribute('data-cursor')
   const label = el.getAttribute('data-cursor-label')
-  if (kind === 'view') return { mode: 'view', el, chip: 'view', label: label || 'Abrir' }
+  if (kind === 'view') return { mode: 'view', el, chip: 'view', label: label || t('Abrir', 'Open') }
   if (kind === 'drag') return { mode: 'drag', el, chip: 'drag', label: label || 'Arraste' }
   if (kind === 'hide') return { mode: 'hide', el }
   if (kind === 'link') return { mode: 'link', el }
@@ -72,7 +73,7 @@ function Viewfinder() {
   const fx = reduce ? tx : sx
   const fy = reduce ? ty : sy
 
-  const [state, setState] = useState<CursorState>({ mode: 'default', chip: 'view', label: 'Abrir' })
+  const [state, setState] = useState<CursorState>({ mode: 'default', chip: 'view', label: t('Abrir', 'Open') })
   const [visible, setVisible] = useState(false)
   const [pressed, setPressed] = useState(false)
   const [locked, setLocked] = useState(false)

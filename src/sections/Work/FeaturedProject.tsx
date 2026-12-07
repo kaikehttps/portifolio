@@ -17,6 +17,7 @@ import { Cta, ctaSolidClass } from '@/components/Cta'
 import { Arrow, LinkIcon } from '@/components/Icons'
 import { ExampleBadge } from '@/components/ExampleBadge'
 import s from './Work.module.css'
+import { t } from '@/lib/i18n'
 
 type Variant = 'split' | 'device'
 
@@ -46,7 +47,7 @@ function Visual({ project, className, children }: { project: Project; className?
         tabIndex={-1}
         aria-hidden="true"
         data-cursor="view"
-        data-cursor-label="Ver site"
+        data-cursor-label={t('Ver site', 'View site')}
       >
         {children}
       </a>
@@ -60,7 +61,7 @@ function Visual({ project, className, children }: { project: Project; className?
       tabIndex={-1}
       aria-hidden="true"
       data-cursor="view"
-      data-cursor-label="Ver projeto"
+      data-cursor-label={t('Ver projeto', 'View project')}
     >
       {children}
     </Link>
@@ -142,7 +143,7 @@ export function FeaturedProject({ project: p, order }: { project: Project; order
 
             <h3 id={`projeto-${p.slug}-titulo`} className={s.title}>
               {hasPage(p) ? (
-                <Link to={projectPath(p)} className={s.titleLink} data-cursor="view" data-cursor-label="Ver projeto">
+                <Link to={projectPath(p)} className={s.titleLink} data-cursor="view" data-cursor-label={t('Ver projeto', 'View project')}>
                   {p.title}
                 </Link>
               ) : (
@@ -155,7 +156,7 @@ export function FeaturedProject({ project: p, order }: { project: Project; order
 
             {p.role.length > 0 && (
               <dl className={s.role}>
-                <dt>Participação</dt>
+                <dt>{t('Participação', 'Role')}</dt>
                 <dd>{p.role.join(' · ')}</dd>
               </dl>
             )}
@@ -164,7 +165,7 @@ export function FeaturedProject({ project: p, order }: { project: Project; order
               {/* com repositório: o site é o botão de destaque e o código vem discreto no fim */}
               {hasPage(p) && !repo && (
                 <Link to={projectPath(p)} className={ctaSolidClass} data-cursor="link">
-                  <span>Ver projeto</span>
+                  <span>{t('Ver projeto', 'View project')}</span>
                   <Arrow size={14} direction="right" />
                 </Link>
               )}
@@ -177,7 +178,7 @@ export function FeaturedProject({ project: p, order }: { project: Project; order
                 <a href={repo.url} target="_blank" rel="noopener noreferrer" className={s.repoLink} data-cursor="link">
                   <LinkIcon kind="repo" size={14} />
                   {repo.label ?? LINK_LABEL.repo}
-                  <span className="visually-hidden"> (abre em nova aba)</span>
+                  <span className="visually-hidden">{t(' (abre em nova aba)', ' (opens in a new tab)')}</span>
                 </a>
               )}
             </div>

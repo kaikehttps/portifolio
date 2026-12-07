@@ -93,7 +93,9 @@
 
 .end {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: 8px;
 }
 
 /* Pílula "Contatar" com o círculo da seta */

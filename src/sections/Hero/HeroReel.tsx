@@ -3,6 +3,7 @@ import type { Project } from '@/content'
 import { Picture } from '@/components/Picture'
 import { projectVideo } from '@/lib/media'
 import s from './HeroReel.module.css'
+import { t } from '@/lib/i18n'
 
 /*
   Fundo do início: as telas dos projetos em destaque ocupam o lado direito,
@@ -54,10 +55,10 @@ export function HeroReel({ projects, active, reduce }: { projects: Project[]; ac
           type="button"
           className={s.pause}
           onClick={() => setPaused((v) => !v)}
-          aria-label={paused ? 'Retomar a troca de imagens do fundo' : 'Pausar a troca de imagens do fundo'}
+          aria-label={paused ? t('Retomar a troca de imagens do fundo', 'Resume the background image rotation') : t('Pausar a troca de imagens do fundo', 'Pause the background image rotation')}
           aria-pressed={paused}
         >
-          {paused ? 'Retomar imagens' : 'Pausar imagens'}
+          {paused ? t('Retomar imagens', 'Resume images') : t('Pausar imagens', 'Pause images')}
         </button>
       )}
     </div>

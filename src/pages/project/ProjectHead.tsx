@@ -12,6 +12,7 @@ import { FitTitle } from './FitTitle'
 import { ProjectCover } from './ProjectCover'
 import { SpecSheet } from './SpecSheet'
 import s from './ProjectHead.module.css'
+import { t } from '@/lib/i18n'
 
 /**
  * Cartela de abertura do projeto: HUD de volta, título monumental,
@@ -36,7 +37,7 @@ export function ProjectHead({ project, onOpen }: { project: Project; onOpen: (in
       <m.div className={s.hud} {...enter(0.05)}>
         <Link to="/" state={{ restore: project.slug }} className={s.back}>
           <Arrow direction="left" size={14} className={s.backArrow} />
-          <span className="t-label">Projetos</span>
+          <span className="t-label">{t('Projetos', 'Projects')}</span>
           {fine && (
             <kbd className={s.kbd} aria-hidden="true">
               Esc

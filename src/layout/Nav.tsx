@@ -10,9 +10,11 @@ import { useScrollTo } from '@/lib/smooth-scroll'
 import { focusSection } from './focus'
 import { MobileMenu } from './MobileMenu'
 import { useStableScrollLock } from './scrollLock'
+import { LangSwitch } from './LangSwitch'
 import { Wordmark } from './Wordmark'
 import { replaceHash, useActiveSection, useSectionLink } from './sectionNav'
 import styles from './Nav.module.css'
+import { t } from '@/lib/i18n'
 
 const MENU_ID = 'menu-principal'
 const TOP = '__top'
@@ -111,7 +113,7 @@ export function Nav() {
           animate={introDone ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.9, ease: ease.out, delay: 0.3 }}
         >
-          <nav aria-label="Seções" className={styles.desktop}>
+          <nav aria-label={t('Seções', 'Sections')} className={styles.desktop}>
             <ul className={styles.list}>
               {links.map((s) => (
                 <li key={s.id}>
@@ -134,13 +136,14 @@ export function Nav() {
           </div>
 
           <div className={styles.end}>
+            <LangSwitch className={styles.lang} />
             {contact && (
               <Link
                 to={{ pathname: '/', hash: `#${contact.id}` }}
                 className={styles.contact}
                 onClick={(e) => onDesktopLink(e, contact.id)}
               >
-                Contatar
+                {t('Contatar', 'Contact')}
                 <span className={styles.contactIcon} aria-hidden="true">
                   <Arrow size={14} direction="down" />
                 </span>

@@ -11,6 +11,7 @@ import { Zoom } from './Bits'
 import { figLabel, figNo, mediaRatio, pad, siteUrl } from './figures'
 import { composeGallery, type Shot, type WideVariant } from './gallery'
 import s from './ProjectGallery.module.css'
+import { t } from '@/lib/i18n'
 
 type Open = (index: number) => void
 
@@ -141,7 +142,7 @@ function Phones({ project, shots, alt, onOpen }: { project: Project; shots: Shot
         {ghost}
       </span>
       <p className={`t-label t-mute ${s.phonesMeta}`} aria-hidden="true">
-        <span>{pad(shots.length)} telas</span>
+        <span>{pad(shots.length)} {t('telas', 'screens')}</span>
         <span>9:19.5</span>
       </p>
       <div className={scroller ? s.track : s.row} data-cursor={scroller ? 'drag' : undefined}>
@@ -168,7 +169,7 @@ function Phones({ project, shots, alt, onOpen }: { project: Project; shots: Shot
       </div>
       {scroller && (
         <p className={`t-label t-dim ${s.hint}`} aria-hidden="true">
-          Deslize <Arrow direction="right" size={12} />
+          {t('Deslize', 'Swipe')} <Arrow direction="right" size={12} />
         </p>
       )}
     </div>
@@ -188,10 +189,10 @@ export function ProjectGallery({ project, onOpen }: { project: Project; onOpen: 
       <div className={`wrap ${s.head}`}>
         <h2 id={id} className={`t-label ${s.title}`}>
           <span className={s.square} aria-hidden="true" />
-          Fotogramas
+          {t('Fotogramas', 'Stills')}
         </h2>
         <span className={s.rule} aria-hidden="true" />
-        <span className="t-label t-dim">{pad(gallery.length)} quadros</span>
+        <span className="t-label t-dim">{pad(gallery.length)} {t('quadros', 'frames')}</span>
         <span className={s.fill} aria-hidden="true" />
         <span className={`t-label t-mute ${s.range}`} aria-hidden="true">
           FIG. 02 — {pad(last)}

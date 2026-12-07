@@ -8,6 +8,7 @@ import { ease } from '@/lib/motion'
 import { useScrollLock } from '@/lib/smooth-scroll'
 import { figLabel, mediaRatio, pad } from './figures'
 import s from './Lightbox.module.css'
+import { t } from '@/lib/i18n'
 
 const FOCUSABLE = 'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
 
@@ -117,8 +118,8 @@ export function Lightbox({
             <span className={`t-label t-dim ${s.count}`} aria-hidden="true">
               {pad(index + 1)} / {pad(total)}
             </span>
-            <button ref={closeRef} type="button" className={s.close} onClick={onClose} aria-label="Fechar">
-              <span className="t-label">Fechar</span>
+            <button ref={closeRef} type="button" className={s.close} onClick={onClose} aria-label={t('Fechar', 'Close')}>
+              <span className="t-label">{t('Fechar', 'Close')}</span>
               <span className={s.x} aria-hidden="true" />
             </button>
           </div>
@@ -163,17 +164,17 @@ export function Lightbox({
 
           <div className={s.foot}>
             {total > 1 && (
-              <button type="button" className={s.nav} onClick={() => go(-1)} aria-label="Imagem anterior">
+              <button type="button" className={s.nav} onClick={() => go(-1)} aria-label={t('Imagem anterior', 'Previous image')}>
                 <Arrow direction="left" size={16} />
-                <span className="t-label">Anterior</span>
+                <span className="t-label">{t('Anterior', 'Previous')}</span>
               </button>
             )}
             <p className={s.alt} aria-hidden="true">
               {media.alt}
             </p>
             {total > 1 && (
-              <button type="button" className={`${s.nav} ${s.next}`} onClick={() => go(1)} aria-label="Próxima imagem">
-                <span className="t-label">Próxima</span>
+              <button type="button" className={`${s.nav} ${s.next}`} onClick={() => go(1)} aria-label={t('Próxima imagem', 'Next image')}>
+                <span className="t-label">{t('Próxima', 'Next')}</span>
                 <Arrow direction="right" size={16} />
               </button>
             )}

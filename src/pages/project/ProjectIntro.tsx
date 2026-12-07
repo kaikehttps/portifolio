@@ -2,6 +2,7 @@ import { useId, type ReactNode } from 'react'
 import { splitMark, type Project } from '@/content'
 import { FadeUp } from '@/components/Reveal'
 import s from './ProjectIntro.module.css'
+import { t } from '@/lib/i18n'
 
 /**
  * Destaque (caixa de cor) no texto: usa [colchetes] se houver;
@@ -40,7 +41,7 @@ export function ProjectIntro({ project }: { project: Project }) {
       <div className={s.aside}>
         <h2 id={id} className={`t-label ${s.label}`}>
           <span className={s.square} aria-hidden="true" />
-          Sinopse
+          {t('Sinopse', 'Synopsis')}
         </h2>
       </div>
       <FadeUp className={s.body} amount={0.25}>

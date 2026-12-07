@@ -1,4 +1,5 @@
 import s from './Bits.module.css'
+import { t } from '@/lib/i18n'
 
 /** Número de obra: "Nº 01" com o º em serifa. */
 export function Num({ n, className }: { n: string; className?: string }) {
@@ -17,9 +18,9 @@ export function Zoom({ label, onOpen }: { label: string; onOpen: () => void }) {
       type="button"
       className={s.zoom}
       onClick={onOpen}
-      aria-label={`Ampliar ${label}`}
+      aria-label={`${t('Ampliar', 'Enlarge')} ${label}`}
       data-cursor="view"
-      data-cursor-label="Ampliar"
+      data-cursor-label={t('Ampliar', 'Enlarge')}
     />
   )
 }

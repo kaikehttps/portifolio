@@ -4,6 +4,7 @@ import type { Project } from '@/content'
 import { Picture } from '@/components/Picture'
 import { Arrow } from '@/components/Icons'
 import s from './PhotoBook.module.css'
+import { t } from '@/lib/i18n'
 
 /*
   Book de fotos: as fotos passam de um lado para o outro, uma em destaque e a
@@ -92,7 +93,7 @@ export function PhotoBook({ project, photos }: { project: Project; photos: { src
       className={s.book}
       role="region"
       aria-roledescription="carrossel"
-      aria-label="Fotos do projeto"
+      aria-label={t('Fotos do projeto', 'Project photos')}
       style={{ '--i': pos, '--hold': `${HOLD}ms` } as CSSProperties}
       data-snap={snap ? '' : undefined}
       data-auto={auto ? '' : undefined}
@@ -116,7 +117,7 @@ export function PhotoBook({ project, photos }: { project: Project; photos: { src
               data-on={i === pos ? '' : undefined}
               role="group"
               aria-roledescription="foto"
-              aria-label={`${(i % n) + 1} de ${n}`}
+              aria-label={`${(i % n) + 1} ${t('de', 'of')} ${n}`}
               aria-hidden={i === pos ? undefined : true}
               onClick={() => i !== pos && (i === n ? next() : go(i))}
             >
@@ -150,7 +151,7 @@ export function PhotoBook({ project, photos }: { project: Project; photos: { src
                 type="button"
                 className={s.btn}
                 onClick={() => setPaused((v) => !v)}
-                aria-label={paused ? 'Retomar a passagem das fotos' : 'Pausar a passagem das fotos'}
+                aria-label={paused ? t('Retomar a passagem das fotos', 'Resume the photo slideshow') : t('Pausar a passagem das fotos', 'Pause the photo slideshow')}
                 aria-pressed={paused}
               >
                 {paused ? (
@@ -164,10 +165,10 @@ export function PhotoBook({ project, photos }: { project: Project; photos: { src
                 )}
               </button>
             )}
-            <button type="button" className={s.btn} onClick={prev} aria-label="Foto anterior">
+            <button type="button" className={s.btn} onClick={prev} aria-label={t('Foto anterior', 'Previous photo')}>
               <Arrow size={14} direction="left" />
             </button>
-            <button type="button" className={s.btn} onClick={next} aria-label="Próxima foto">
+            <button type="button" className={s.btn} onClick={next} aria-label={t('Próxima foto', 'Next photo')}>
               <Arrow size={14} direction="right" />
             </button>
           </div>

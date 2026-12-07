@@ -4,8 +4,10 @@ import { m, useReducedMotion } from 'motion/react'
 import { profile, sections } from '@/content'
 import { Arrow, SocialIcon } from '@/components/Icons'
 import { ease } from '@/lib/motion'
+import { LangSwitch } from './LangSwitch'
 import { Wordmark } from './Wordmark'
 import styles from './MobileMenu.module.css'
+import { t } from '@/lib/i18n'
 
 const initials = `${profile.firstName[0] ?? ''}${profile.lastName[0] ?? ''}`
 const year = String(new Date().getFullYear()).slice(-2)
@@ -84,16 +86,16 @@ export function MobileMenu({
       <div className={styles.head}>
         <Wordmark onTop={onTop} />
         <button ref={closeRef} type="button" className={styles.close} onClick={() => onClose(true)}>
-          Fechar
+          {t('Fechar', 'Close')}
           <span className={styles.x} aria-hidden="true" />
         </button>
       </div>
 
       <div className={styles.kicker} aria-hidden="true">
         <span className={styles.kickerDot} />
-        <span>Índice</span>
+        <span>{t('Índice', 'Index')}</span>
         <span className={styles.rule} />
-        <span className={styles.count}>{String(sections.length).padStart(2, '0')} seções</span>
+        <span className={styles.count}>{String(sections.length).padStart(2, '0')} {t('seções', 'sections')}</span>
       </div>
 
       {/* Rolo atual em contorno gigante: orientação + camada gráfica */}
@@ -109,7 +111,7 @@ export function MobileMenu({
         </m.span>
       </div>
 
-      <nav aria-label="Seções" className={styles.nav}>
+      <nav aria-label={t('Seções', 'Sections')} className={styles.nav}>
         <ol className={styles.list}>
           {sections.map((s, i) => {
             const current = active === s.id
@@ -169,13 +171,14 @@ export function MobileMenu({
                     <SocialIcon network={s.network} size={15} />
                     <span>{s.label}</span>
                     <Arrow size={12} className={styles.socialArrow} />
-                    {external && <span className="visually-hidden"> (abre em nova aba)</span>}
+                    {external && <span className="visually-hidden">{t(' (abre em nova aba)', ' (opens in a new tab)')}</span>}
                   </a>
                 </li>
               )
             })}
           </ul>
         )}
+        <LangSwitch />
         <p className={styles.sign} aria-hidden="true">
           <span>
             {initials}/{year}

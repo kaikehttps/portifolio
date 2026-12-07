@@ -7,6 +7,7 @@ import { ease } from '@/lib/motion'
 import { timecode } from '@/lib/timecode'
 import { useStableScrollLock } from './scrollLock'
 import styles from './Intro.module.css'
+import { t } from '@/lib/i18n'
 
 /*
   Abertura (≤ 1,6 s): tela preta com contador 000→100 preso ao carregamento
@@ -137,7 +138,7 @@ function Reel({ onDone }: { onDone: () => void }) {
         <div className={styles.row}>
           <span className={styles.brand}>
             <Star size={10} className={styles.star} />
-            {initials}/{year} — Portfólio
+            {initials}/{year} — {t('Portfólio', 'Portfolio')}
           </span>
           <span className={styles.rec}>
             <span className={styles.recDot} />
@@ -163,7 +164,7 @@ function Reel({ onDone }: { onDone: () => void }) {
           <span ref={barRef} className={styles.bar} />
         </span>
         <div className={styles.row}>
-          <span>Rolo 00 — Abertura</span>
+          <span>{t('Rolo 00 — Abertura', 'Reel 00 — Opening')}</span>
           <span className={styles.plus}>+</span>
         </div>
         <ul className={styles.manifest}>

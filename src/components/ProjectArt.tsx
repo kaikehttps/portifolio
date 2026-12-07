@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { KIND_LABEL, projectNumber, type Project } from '@/content'
 import { Star } from './Icons'
 import styles from './ProjectArt.module.css'
+import { t } from '@/lib/i18n'
 
 /*
   Arte gerada para projetos sem imagem — um "cartão de teste" de cinema.
@@ -75,7 +76,7 @@ export function ProjectArt({
             ))}
           </div>
           <div className={styles.slate}>
-            <span className="t-label">Nº {n} · sem sinal</span>
+            <span className="t-label">Nº {n} · {t('sem sinal', 'no signal')}</span>
             <strong>{project.title}</strong>
           </div>
         </>

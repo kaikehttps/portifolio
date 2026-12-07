@@ -1,6 +1,7 @@
 import { profile } from '@/content'
 import { SocialIcon } from '@/components/Icons'
 import s from './ProjectFooter.module.css'
+import { t } from '@/lib/i18n'
 
 /** Rodapé curto: assinatura e redes (só as que têm endereço). */
 export function ProjectFooter() {
@@ -18,7 +19,7 @@ export function ProjectFooter() {
               <a href={so.url} target="_blank" rel="noopener noreferrer" className={s.social}>
                 <SocialIcon network={so.network} size={15} />
                 <span className="t-label">{so.label}</span>
-                <span className="visually-hidden"> (abre em nova aba)</span>
+                <span className="visually-hidden">{t(' (abre em nova aba)', ' (opens in a new tab)')}</span>
               </a>
             </li>
           ))}

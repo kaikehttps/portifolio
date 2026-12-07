@@ -14,6 +14,7 @@ import { Zoom } from '../project/Bits'
 import { figLabel, projectMedia, siteUrl } from '../project/figures'
 import { PhotoBook } from './PhotoBook'
 import s from './Case.module.css'
+import { t } from '@/lib/i18n'
 
 /*
   Página de projeto contada como uma história curta: abertura, poucos capítulos
@@ -41,7 +42,7 @@ function Visual({ project, visual, onOpen }: { project: Project; visual: StoryVi
   switch (visual.type) {
     case 'names':
       return (
-        <ol className={s.names} aria-label="Nomes do projeto">
+        <ol className={s.names} aria-label={t('Nomes do projeto', 'Project names')}>
           {visual.names.map((n) => (
             <li key={n} className={s.oldName}>
               {n}
@@ -69,7 +70,7 @@ function Visual({ project, visual, onOpen }: { project: Project; visual: StoryVi
         <div>
           <Shot project={project} name={visual.image} onOpen={onOpen} />
           {visual.stack && (
-            <ul className={s.stackLine} aria-label="Tecnologias">
+            <ul className={s.stackLine} aria-label={t('Tecnologias', 'Technologies')}>
               {visual.stack.map((t) => {
                 const icon = t.icon ? TECH_ICONS[t.icon] : undefined
                 return (
@@ -120,7 +121,7 @@ export function CaseStudyView({
         <div className="container">
           <Link to="/" state={{ restore: project.slug }} className={s.back}>
             <Arrow size={14} direction="left" />
-            Projetos
+            {t('Projetos', 'Projects')}
           </Link>
           <div className={s.heroGrid}>
             <div className={s.heroMain}>
@@ -134,7 +135,7 @@ export function CaseStudyView({
               <p className={s.intro}>{study.hero.intro}</p>
               <div className={s.heroActions}>
                 <Cta href={site} tone="solid">
-                  Visitar apexvet.site
+                  {t('Visitar apexvet.site', 'Visit apexvet.site')}
                 </Cta>
               </div>
             </div>
@@ -193,10 +194,10 @@ export function CaseStudyView({
           <p className={s.closingLine}>{study.closing.line}</p>
           <div className={s.heroActions}>
             <Cta href={site} tone="solid">
-              Visitar apexvet.site
+              {t('Visitar apexvet.site', 'Visit apexvet.site')}
             </Cta>
             <Link to="/" state={{ restore: project.slug }} className={s.others}>
-              Ver outros projetos
+              {t('Ver outros projetos', 'See other projects')}
               <Arrow size={14} direction="right" />
             </Link>
           </div>

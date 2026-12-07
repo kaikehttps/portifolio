@@ -4,6 +4,7 @@ import { Arrow, SocialIcon } from '@/components/Icons'
 import { ExampleBadge } from '@/components/ExampleBadge'
 import { useScrollTo } from '@/lib/smooth-scroll'
 import s from './Contact.module.css'
+import { isEn, t } from '@/lib/i18n'
 
 /*
   CONTATO — só links diretos, sem formulário nem convite longo.
@@ -27,7 +28,15 @@ export function ContactSection() {
           label={info.label}
           title={
             <>
-              Entre em <em>contato</em>
+              {isEn ? (
+                <>
+                  Get in <em>touch</em>
+                </>
+              ) : (
+                <>
+                  Entre em <em>contato</em>
+                </>
+              )}
             </>
           }
         />
@@ -59,7 +68,7 @@ export function ContactSection() {
                     data-cursor="link"
                   >
                     {inner}
-                    <span className="visually-hidden"> (abre em nova aba)</span>
+                    <span className="visually-hidden">{t(' (abre em nova aba)', ' (opens in a new tab)')}</span>
                   </a>
                 )}
               </li>
@@ -74,7 +83,7 @@ export function ContactSection() {
                 <a href={social.url} target="_blank" rel="noopener noreferrer" className={s.small}>
                   <SocialIcon network={social.network} size={16} />
                   {social.label}
-                  <span className="visually-hidden"> (abre em nova aba)</span>
+                  <span className="visually-hidden">{t(' (abre em nova aba)', ' (opens in a new tab)')}</span>
                 </a>
               </li>
             ))}
@@ -88,7 +97,7 @@ export function ContactSection() {
         </p>
         <p className={s.footRole}>{profile.role}</p>
         <button type="button" className={s.top} onClick={() => scrollTo(0)}>
-          Voltar ao topo
+          {t('Voltar ao topo', 'Back to top')}
           <Arrow size={14} direction="up" />
         </button>
       </footer>

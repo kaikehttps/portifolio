@@ -5,6 +5,7 @@ import { Picture } from '@/components/Picture'
 import { Arrow } from '@/components/Icons'
 import { ExampleBadge } from '@/components/ExampleBadge'
 import s from './Work.module.css'
+import { t } from '@/lib/i18n'
 
 /** Lista compacta dos projetos fora da vitrine: miniatura, nome, tipo, ano. */
 export function OtherProjects({ projects }: { projects: Project[] }) {
@@ -35,7 +36,7 @@ export function OtherProjects({ projects }: { projects: Project[] }) {
           return (
             <li key={p.slug} style={{ '--accent': p.accent } as CSSProperties}>
               {hasPage(p) ? (
-                <Link to={projectPath(p)} className={s.row} data-cursor="view" data-cursor-label="Ver projeto">
+                <Link to={projectPath(p)} className={s.row} data-cursor="view" data-cursor-label={t('Ver projeto', 'View project')}>
                   {body}
                 </Link>
               ) : link ? (
@@ -45,10 +46,10 @@ export function OtherProjects({ projects }: { projects: Project[] }) {
                   rel="noopener noreferrer"
                   className={s.row}
                   data-cursor="view"
-                  data-cursor-label={link.kind === 'site' ? 'Ver site' : LINK_LABEL[link.kind]}
+                  data-cursor-label={link.kind === 'site' ? t('Ver site', 'View site') : LINK_LABEL[link.kind]}
                 >
                   {body}
-                  <span className="visually-hidden"> (abre em nova aba)</span>
+                  <span className="visually-hidden">{t(' (abre em nova aba)', ' (opens in a new tab)')}</span>
                 </a>
               ) : (
                 <div className={s.row}>{body}</div>

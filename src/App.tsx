@@ -7,6 +7,7 @@ import { Grain } from '@/components/Grain'
 import { Cursor, Intro, Nav, PageTransition } from '@/layout'
 import { HomePage } from '@/pages/HomePage'
 import { NotFound } from '@/pages/NotFound'
+import { t } from '@/lib/i18n'
 
 const ProjectPage = lazy(() => import('@/pages/ProjectPage'))
 
@@ -37,7 +38,7 @@ export function App() {
         <MotionConfig reducedMotion="user">
           <SmoothScroll>
             <a href="#conteudo" className="skip-link">
-              Pular para o conteúdo
+              {t('Pular para o conteúdo', 'Skip to content')}
             </a>
             <Intro />
             <Nav />

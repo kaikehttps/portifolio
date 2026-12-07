@@ -7,11 +7,12 @@ import { AboutSection } from '@/sections/About/AboutSection'
 import { ContactSection } from '@/sections/Contact/ContactSection'
 import { usePageScroll } from '@/lib/smooth-scroll'
 import { profile } from '@/content'
+import { t } from '@/lib/i18n'
 
 export function HomePage() {
   usePageScroll()
   useEffect(() => {
-    document.title = `${profile.name} — Portfólio`
+    document.title = `${profile.name} — ${t('Portfólio', 'Portfolio')}`
   }, [])
 
   return (

@@ -1,3 +1,4 @@
+import { isEn } from '@/lib/i18n'
 import { featuredProjects, otherProjects, sectionInfo } from '@/content'
 import { SectionHead } from '@/components/SectionHead'
 import { FeaturedProject } from './FeaturedProject'
@@ -27,7 +28,15 @@ export function WorkSection() {
           label={info.label}
           title={
             <>
-              Projetos <em>selecionados</em>
+              {isEn ? (
+                <>
+                  Selected <em>projects</em>
+                </>
+              ) : (
+                <>
+                  Projetos <em>selecionados</em>
+                </>
+              )}
             </>
           }
         />
